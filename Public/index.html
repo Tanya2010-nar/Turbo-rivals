@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Turbo Rivals — 3D Multiplayer Racing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header><div class="brand"><span class="brand-mark">TR</span><div><b>TURBO RIVALS</b><small>2 PLAYER ONLINE RACING</small></div></div><div id="connection" class="pill">CONNECTING…</div></header>
+  <main>
+    <section id="lobby" class="panel">
+      <div class="eyebrow">CHALLENGE A FRIEND</div><h1>Race head-to-head.</h1>
+      <p class="muted">Create a private room or join your friend's race with a room code.</p>
+      <label>Your racer name</label><input id="playerName" maxlength="16" placeholder="Enter your name" value="Racer">
+      <div class="actions"><button id="createBtn" class="primary">CREATE ROOM</button><div class="or">OR</div>
+      <div class="join-row"><input id="roomCode" maxlength="8" placeholder="ROOM CODE"><button id="joinBtn" class="secondary">JOIN</button></div></div>
+      <p id="lobbyMessage" class="message">Tip: Share your room code with one friend.</p>
+    </section>
+    <section id="game" class="game hidden">
+      <div class="hud"><div><small>ROOM</small><b id="roomLabel">-----</b></div><div class="race-status" id="raceStatus">WAITING FOR PLAYER 2…</div><div><small>YOUR PROGRESS</small><b id="progress">0 m</b></div></div>
+      <div id="scene"></div>
+      <div class="game-bottom"><div class="player-tag"><i id="myDot"></i><span id="myLabel">YOU</span></div><div class="center-hint" id="hint">Waiting for your rival…</div><div class="player-tag"><i class="pink"></i><span id="opponentLabel">RIVAL</span></div></div>
+      <div class="mobile-controls"><button id="leftBtn">◀</button><button id="gasBtn">▲ ACCELERATE</button><button id="rightBtn">▶</button></div>
+      <div class="game-actions"><button id="rematchBtn" class="secondary hidden">REMATCH</button><button id="leaveBtn" class="ghost">LEAVE RACE</button></div>
+    </section>
+  </main>
+  <footer>Turbo Rivals · A friendly 2-player racing prototype</footer>
+</div>
+<div id="rotateNotice" class="rotate-notice"><div class="rotate-icon">↻</div><b>ROTATE YOUR PHONE</b><span>Turbo Rivals is best played in landscape mode.</span></div><div id="toast" class="toast"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="game.js"></script>
+</body></html>
